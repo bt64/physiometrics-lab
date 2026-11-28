@@ -1,3 +1,4 @@
+import { ErrorDialog } from "./error-dialog";
 import type { Loader } from "./loader";
 
 type HistoryEntry = {
@@ -140,6 +141,9 @@ export class History {
       this.display();
     } catch (error) {
       console.warn("Unable to save file history.", error);
+      ErrorDialog.show(
+        "Unable to save file history. Storage may be full, try deleting old files from the history.",
+      );
     }
   }
 

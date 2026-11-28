@@ -315,12 +315,15 @@ export class Renderer {
     };
 
     selection.style.display = "none";
-    const png = await toPng(this.container, { filter, pixelRatio: 2 });
-    selection.style.display = "";
 
-    const link = document.createElement("a");
-    link.download = this.data.fileName.replace(/\.[^/.]+$/, "") + ".png";
-    link.href = png;
-    link.click();
+    try {
+      const png = await toPng(this.container, { filter, pixelRatio: 2 });
+      const link = document.createElement("a");
+      link.download = this.data.fileName.replace(/\.[^/.]+$/, "") + ".png";
+      link.href = png;
+      link.click();
+    } finally {
+      selection.style.display = "";
+    }
   }
 }

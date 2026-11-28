@@ -1,24 +1,24 @@
 import type { Renderer } from "./renderer";
 import { DataHelpers } from "./data-helpers";
 
-const border = {
+const BORDER = {
   left: 49.5,
   right: 16,
 };
 
-const minWidth = 10;
+const MIN_WIDTH = 10;
 
 export class Scroll {
   private readonly div = document.querySelector("div.scroll") as HTMLDivElement;
-  private width = window.innerWidth - border.left - border.right;
+  private width = window.innerWidth - BORDER.left - BORDER.right;
   private mouseDown = false;
   private scrollResize: "left" | "right" | null = null;
   private scrollDrag = false;
   private scrollDragStart = 0;
   private scrollDragStartLeft = 0;
   private scrollDragStartRight = 0;
-  private scrollLeft = border.left;
-  private scrollRight = border.right;
+  private scrollLeft = BORDER.left;
+  private scrollRight = BORDER.right;
 
   constructor(private renderer: Renderer) {
     this.div.addEventListener("pointerdown", (e) => this.pointerDownHandler(e));
@@ -55,22 +55,21 @@ export class Scroll {
 
   private pointerMoveHandler = (e: PointerEvent) => {
     if (!this.mouseDown) return;
-    document.body.style.cursor = "ew-resize";
 
     if (this.scrollResize === "left") {
       this.scrollLeft = DataHelpers.clamp(
         e.clientX,
-        border.left,
-        this.width + border.right - this.scrollRight - minWidth,
+        BORDER.left,
+        this.width + BORDER.right - this.scrollRight - MIN_WIDTH,
       );
       this.div.style.left = this.scrollLeft + "px";
     }
 
     if (this.scrollResize === "right") {
       this.scrollRight = DataHelpers.clamp(
-        this.width + border.right + border.left - e.clientX,
-        border.right,
-        this.width + border.right - this.scrollLeft - minWidth,
+        this.width + BORDER.right + BORDER.left - e.clientX,
+        BORDER.right,
+        this.width + BORDER.right - this.scrollLeft - MIN_WIDTH,
       );
       this.div.style.right = this.scrollRight + "px";
     }
@@ -78,10 +77,10 @@ export class Scroll {
     if (this.scrollDrag) {
       let delta = e.clientX - this.scrollDragStart;
 
-      if (this.scrollDragStartLeft + delta < border.left) {
-        delta = border.left - this.scrollDragStartLeft;
-      } else if (this.scrollDragStartRight - delta < border.right) {
-        delta = this.scrollDragStartRight - border.right;
+      if (this.scrollDragStartLeft + delta < BORDER.left) {
+        delta = BORDER.left - this.scrollDragStartLeft;
+      } else if (this.scrollDragStartRight - delta < BORDER.right) {
+        delta = this.scrollDragStartRight - BORDER.right;
       }
 
       this.scrollLeft = this.scrollDragStartLeft + delta;
@@ -89,6 +88,8 @@ export class Scroll {
 
       this.div.style.left = this.scrollLeft + "px";
       this.div.style.right = this.scrollRight + "px";
+    } else {
+      document.body.style.cursor = "ew-resize";
     }
 
     this.setScale();
@@ -99,10 +100,10 @@ export class Scroll {
     let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     delta *= this.width / (window.innerWidth * 5);
 
-    if (this.scrollLeft + delta < border.left) {
-      delta = border.left - this.scrollLeft;
-    } else if (this.scrollRight - delta < border.right) {
-      delta = this.scrollRight - border.right;
+    if (this.scrollLeft + delta < BORDER.left) {
+      delta = BORDER.left - this.scrollLeft;
+    } else if (this.scrollRight - delta < BORDER.right) {
+      delta = this.scrollRight - BORDER.right;
     }
 
     this.scrollLeft += delta;
@@ -124,15 +125,15 @@ export class Scroll {
 
   private setScale() {
     this.renderer.setScale(
-      (this.width + border.left + border.right - this.scrollLeft - this.scrollRight) / this.width,
-      (this.scrollLeft - border.left) / this.width,
+      (this.width + BORDER.left + BORDER.right - this.scrollLeft - this.scrollRight) / this.width,
+      (this.scrollLeft - BORDER.left) / this.width,
     );
   }
 
   public reset() {
-    this.width = window.innerWidth - border.left - border.right;
-    this.scrollLeft = border.left;
-    this.scrollRight = border.right;
+    this.width = window.innerWidth - BORDER.left - BORDER.right;
+    this.scrollLeft = BORDER.left;
+    this.scrollRight = BORDER.right;
     this.div.style.left = this.scrollLeft + "px";
     this.div.style.right = this.scrollRight + "px";
     this.setScale();

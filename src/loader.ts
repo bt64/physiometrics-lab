@@ -4,6 +4,17 @@ import { ErrorDialog } from "./error-dialog";
 import { History } from "./history";
 import { Renderer } from "./renderer";
 
+const DEFAULT_OPTIONS = {
+  normal: {
+    interpolation: 4,
+    locExtRadius: 12,
+  },
+  evoked: {
+    interpolation: 1,
+    locExtRadius: 4,
+  },
+};
+
 export class Loader {
   private container = document.querySelector("div.container") as HTMLDivElement;
   private controls = document.querySelector("div.controls") as HTMLDivElement;
@@ -27,10 +38,6 @@ export class Loader {
 
     this.fileInput.addEventListener("change", async (event) => {
       this.file = (event.target as HTMLInputElement).files?.[0];
-      this.interpolationInput.value = "4";
-      this.locExtRadiusInput.value = "12";
-      this.data.interpolationDegree = this.interpolationInput.valueAsNumber;
-      this.renderer.selection.statistics.localExtremaRadius = this.locExtRadiusInput.valueAsNumber;
 
       if (!this.file) return;
 
@@ -97,10 +104,15 @@ export class Loader {
     }
 
     if (this.data.isEvoked) {
-      this.interpolationInput.value = "1";
-      this.data.interpolationDegree = 1;
-      this.locExtRadiusInput.value = "4";
-      this.renderer.selection.statistics.localExtremaRadius = 4;
+      this.interpolationInput.value = DEFAULT_OPTIONS.evoked.interpolation.toString();
+      this.data.interpolationDegree = DEFAULT_OPTIONS.evoked.interpolation;
+      this.locExtRadiusInput.value = DEFAULT_OPTIONS.evoked.locExtRadius.toString();
+      this.renderer.selection.statistics.localExtremaRadius = DEFAULT_OPTIONS.evoked.locExtRadius;
+    } else {
+      this.interpolationInput.value = DEFAULT_OPTIONS.normal.interpolation.toString();
+      this.data.interpolationDegree = DEFAULT_OPTIONS.normal.interpolation;
+      this.locExtRadiusInput.value = DEFAULT_OPTIONS.normal.locExtRadius.toString();
+      this.renderer.selection.statistics.localExtremaRadius = DEFAULT_OPTIONS.normal.locExtRadius;
     }
 
     this.renderer.render();

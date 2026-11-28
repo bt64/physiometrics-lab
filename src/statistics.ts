@@ -20,9 +20,9 @@ export class Statistics {
   };
 
   constructor(private renderer: Renderer) {
-    this.copyButton.addEventListener("click", () => {
+    this.copyButton.addEventListener("click", async () => {
       try {
-        this.copyToClipboard();
+        await this.copyToClipboard();
       } catch (error) {
         ErrorDialog.show("Failed to export the table.");
       }
@@ -44,11 +44,11 @@ export class Statistics {
     this.copyButton.disabled = Object.values(this.stat).every((v) => v === 0);
   }
 
-  private copyToClipboard() {
+  private async copyToClipboard() {
     const text = Object.entries(this.stat)
       .map(([key, value]) => `${key}\t${value}`)
       .join("\n");
-    navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(text);
   }
 
   public calculateStats() {

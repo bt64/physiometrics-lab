@@ -25,13 +25,13 @@ describe("loading files", () => {
   test("rejects an empty file", async () => {
     const data = new Data();
     const file = Bun.file(new URL("../testfiles/corrupted1.anz", import.meta.url));
-    expect(data.loadFromFile(new File([file], "corrupted1.anz"))).rejects.toThrow();
+    await expect(data.loadFromFile(new File([file], "corrupted1.anz"))).rejects.toThrow();
   });
 
   test("rejects a corrupted file", async () => {
     const data = new Data();
     const file = Bun.file(new URL("../testfiles/corrupted2.anz", import.meta.url));
-    expect(data.loadFromFile(new File([file], "corrupted2.anz"))).rejects.toThrow();
+    await expect(data.loadFromFile(new File([file], "corrupted2.anz"))).rejects.toThrow();
   });
 
   test("reusing a data object clears the previous recording's event markers", async () => {

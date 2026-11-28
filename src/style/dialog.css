@@ -58,14 +58,23 @@ dialog > div > div {
   }
 }
 
-dialog::backdrop {
-  background-color: #0005;
-}
-
 dialog.error p {
   color: #d44;
 }
 
 dialog.error div {
   white-space: pre-wrap;
+}
+
+dialog::backdrop {
+  background-color: #0005;
+  pointer-events: none;
+}
+
+/* Prevent clicks when a popover is open. */
+body:has(:popover-open)::before {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  content: "";
 }

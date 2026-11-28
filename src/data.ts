@@ -23,7 +23,7 @@ export class Data {
   public samplingRate: number = 0;
   /** Whether the data is evoked or not. */
   public isEvoked: boolean = false;
-  /** The number of points to average for interpolation. Only used for non-evoked data. */
+  /** The number of points to average for interpolation. */
   public interpolationDegree = 4;
   /** The time values of locators in the data. */
   public locators: number[] = [];
@@ -116,25 +116,23 @@ export class Data {
 
   /**
    * Get the points in the signal between the given start and end times in ms.
-   * Takes into account the interpolation degree for non-evoked data.
+   * Takes into account the interpolation degree data.
    */
   public pointsInRange(start: number, end: number) {
     const points = this.points(true);
-    const interpolation = this.isEvoked ? 1 : this.interpolationDegree;
+    const interpolation = this.interpolationDegree;
 
     return points.slice(start / interpolation, end / interpolation);
   }
 
   /**
    * Get the point in the signal at the given time in ms.
-   * Takes into account the interpolation degree for non-evoked data.
+   * Takes into account the interpolation degree data.
    */
   public getPointAtTime(time: number) {
-    const interpolation = this.isEvoked ? 1 : this.interpolationDegree;
-    const index = Math.round(time / interpolation);
-    if (index < 0 || index >= this.points(true).length) return null;
-
-    return this.points(true)[Math.round(time / interpolation)].y;
+    const index = Math.round(time / this.interpolationDegree);
+    if (index < 0 || index >= this.interpolated.length) return null;
+    return this.interpolated[index];
   }
 
   public formatPoint(point: Point) {
