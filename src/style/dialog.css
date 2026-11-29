@@ -42,7 +42,7 @@ dialog > div > div {
   }
 
   & span {
-    padding-left: 8px;
+    padding: 8px;
     min-width: max-content;
     color: #666;
     font-weight: normal;

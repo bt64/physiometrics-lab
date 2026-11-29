@@ -82,3 +82,14 @@
 .axis.x p:first-child {
   right: 12px;
 }
+
+.container::before {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  z-index: 1;
+  background-color: #fff;
+  width: 16px;
+  height: calc(100% - 48px);
+  content: "";
+}

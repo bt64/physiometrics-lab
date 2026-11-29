@@ -3,6 +3,15 @@ import { DataHelpers } from "./data-helpers";
 import { ErrorDialog } from "./error-dialog";
 import type { Renderer } from "./renderer";
 
+type Stat = {
+  cycles: number | null;
+  "frequency (Hz)": number | null;
+  tone: number | null;
+  std: number | null;
+  mean: number | null;
+  range: number | null;
+};
+
 export class Statistics {
   public localExtremaRadius = 12;
   public markers: Point[] = [];
@@ -10,13 +19,13 @@ export class Statistics {
   private statDiv = document.querySelector("div.stat") as HTMLDivElement;
   private copyButton = this.statDiv.querySelector("button") as HTMLButtonElement;
 
-  private stat = {
-    cycles: 0,
-    "frequency (Hz)": 0,
-    tone: 0,
-    std: 0,
-    mean: 0,
-    range: 0,
+  private stat: Stat = {
+    cycles: null,
+    "frequency (Hz)": null,
+    tone: null,
+    std: null,
+    mean: null,
+    range: null,
   };
 
   constructor(private renderer: Renderer) {
@@ -36,12 +45,12 @@ export class Statistics {
       const p1 = document.createElement("p");
       const p2 = document.createElement("p");
       p1.textContent = key;
-      p2.textContent = value === 0 ? "-" : (Math.round(value * 1000) / 1000).toString();
+      p2.textContent = value === null ? "-" : (Math.round(value * 1000) / 1000).toString();
       div.append(p1, p2);
       this.statDiv.append(div);
     }
 
-    this.copyButton.disabled = Object.values(this.stat).every((v) => v === 0);
+    this.copyButton.disabled = Object.values(this.stat).every((v) => v === null);
   }
 
   private async copyToClipboard() {
@@ -87,14 +96,9 @@ export class Statistics {
   }
 
   public reset() {
-    this.stat = {
-      cycles: 0,
-      "frequency (Hz)": 0,
-      tone: 0,
-      std: 0,
-      mean: 0,
-      range: 0,
-    };
+    for (const key of Object.keys(this.stat)) {
+      this.stat[key as keyof Stat] = null;
+    }
 
     this.markers = [];
     this.updateStatDiv();
