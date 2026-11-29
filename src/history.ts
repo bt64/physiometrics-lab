@@ -73,7 +73,6 @@ export class History {
 
   /**
    * Displays the history of previously loaded files in the history dialog.
-   * Each file is represented by a button that, when clicked, will load the file into the application.
    * If no files are found in the history, a message is displayed instead.
    */
   private display() {

@@ -25,7 +25,7 @@ export class Data {
   public isEvoked: boolean = false;
   /** The number of points to average for interpolation. */
   public interpolationDegree = 4;
-  /** The time values of locators in the data. */
+  /** The sample indices values of locators in the data. */
   public locators: number[] = [];
 
   public min: number = 0;
@@ -115,7 +115,7 @@ export class Data {
   }
 
   /**
-   * Get the points in the signal between the given start and end times in ms.
+   * Get the points in the signal between the given start and end.
    * Takes into account the interpolation degree data.
    */
   public pointsInRange(start: number, end: number) {
@@ -126,7 +126,7 @@ export class Data {
   }
 
   /**
-   * Get the point in the signal at the given time in ms.
+   * Get the point in the signal at the given time.
    * Takes into account the interpolation degree data.
    */
   public getPointAtTime(time: number) {

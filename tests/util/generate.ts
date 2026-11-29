@@ -36,7 +36,8 @@ const generateFile = async (
   return fileName;
 };
 
-/** Generates test files for performance testing.
+/**
+ * Generates test files for performance testing.
  * Returns the generated files' names and number of samples
  */
 export const generateFiles = async () => {

@@ -187,7 +187,6 @@ export class Renderer {
     const p = document.createElement("p");
     p.textContent = "\u00A0";
 
-    // create the labels
     for (let i = 0; i < xLabelCount; i++) {
       axisX.append(p.cloneNode(true));
     }
